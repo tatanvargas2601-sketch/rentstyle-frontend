@@ -1,0 +1,1079 @@
+/* ===================================================
+   DASHBOARD USUARIO - ESTILOS BASE
+   =================================================== */
+.dashboard-page {
+  min-height: 100vh;
+  background-color: #eff7ee;
+  color: #212529;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===================================================
+   NOTIFICACIÓN ESTILO APPLE
+   =================================================== */
+.apple-notification-toast {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  width: 90%;
+  max-width: 400px;
+  z-index: 9999;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: 
+    top 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+    opacity 0.3s ease, 
+    transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Estado Activo */
+.apple-notification-toast.show {
+  top: 25px;
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  pointer-events: auto;
+}
+
+/* Fondo Frosted Glass Modo Claro */
+.apple-toast-blur-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 24px;
+  z-index: 1;
+}
+
+.apple-toast-inner {
+  position: relative;
+  z-index: 2;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Icono redondo */
+.apple-toast-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #2d6a4f;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+.apple-toast-icon-wrapper svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Textos */
+.apple-toast-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.apple-toast-app-name {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #6c757d;
+}
+.apple-toast-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #212529;
+}
+
+/* ===================================================
+   MENU / NAVBAR (SIEMPRE FIJO EN BLANCO)
+   =================================================== */
+.login-nav {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e9ecef !important;
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+}
+.login-nav-inner {
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.login-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #1b4332 !important;
+  margin: 0;
+}
+.login-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.login-nav-links a, .logout-btn-nav {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #f5faf4 !important;
+  color: #212529 !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #e9ecef !important;
+  cursor: pointer;
+  transition: .3s;
+}
+.login-nav-links a:hover, .logout-btn-nav:hover {
+  background: #2d6a4f !important;
+  color: white !important;
+}
+
+/* BOTÓN DE TEMA EN EL NAV BLANCO */
+.theme-toggle-nav {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid #e9ecef !important;
+  background: #ffffff !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: .3s;
+}
+.theme-toggle-nav:hover {
+  transform: scale(1.05);
+}
+.theme-icon-nav {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #2d6a4f !important;
+  background: linear-gradient(to right, #2d6a4f 50%, transparent 50%) !important;
+}
+
+/* ===================================================
+   FOOTER (SIEMPRE FIJO EN BLANCO)
+   =================================================== */
+footer, .footer, .dashboard-page .footer {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+  border-top: 1px solid #e9ecef !important;
+  padding: 20px 40px !important;
+}
+footer a, .footer a {
+  color: #2d6a4f !important;
+}
+footer p, .footer p {
+  color: #6c757d !important;
+}
+
+/* DARK MODE OVERRIDES */
+body.dark .login-nav {
+  background: var(--surface) !important;
+  border-bottom-color: var(--border) !important;
+}
+body.dark .login-logo {
+  color: var(--text) !important;
+}
+body.dark .login-nav-links a,
+body.dark .logout-btn-nav {
+  background: rgba(255,255,255,0.04) !important;
+  color: var(--text) !important;
+  border-color: rgba(255,255,255,0.06) !important;
+}
+body.dark .theme-toggle-nav {
+  background: rgba(255,255,255,0.08) !important;
+  border-color: rgba(255,255,255,0.16) !important;
+}
+body.dark footer,
+body.dark .footer,
+body.dark .dashboard-page .footer {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  border-top-color: rgba(255,255,255,0.06) !important;
+}
+
+/* ===================================================
+   SECCIÓN DE SALUDO CON EFECTO LAVA / AGUA
+   =================================================== */
+.products-section {
+  padding: 50px 40px;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.greeting-title {
+  font-size: 38px;
+  font-family: 'Playfair Display', serif;
+  color: #1b4332;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.gradient-name {
+  background: linear-gradient(120deg, #a855f7, #6366f1, #ec4899, #3b82f6, #a855f7);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  font-weight: bold;
+  animation: fluidLava 4s linear infinite;
+}
+
+@keyframes fluidLava {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.greeting-svg {
+  width: 32px;
+  height: 32px;
+  color: #ffb703;
+  display: inline-block;
+  vertical-align: middle;
+  animation: sparklePulse 2s infinite ease-in-out;
+}
+
+@keyframes sparklePulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.18) rotate(15deg); opacity: 1; }
+}
+
+.section-header p {
+  color: #6c757d;
+  font-size: 16px;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  align-items: start;
+  grid-auto-rows: 1fr;
+}
+
+/* TARJETAS DE PRODUCTOS */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .04);
+  transition: all .3s ease;
+  min-height: 620px;
+  height: 100%;
+}
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, .1);
+}
+.product-card-image {
+  width: 100%;
+  min-height: 280px;
+  max-height: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.product-card-image-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.carousel-button:hover {
+  background: rgba(0, 0, 0, 0.55);
+  transform: translateY(-50%) scale(1.05);
+}
+.carousel-button.prev {
+  left: 12px;
+}
+.carousel-button.next {
+  right: 12px;
+}
+.carousel-indicators {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.carousel-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.carousel-indicator.active {
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+}
+.product-card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-description {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #51606a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+/* Nota de estado junto al nombre en la tarjeta */
+.status-note {
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #92400e;
+  border: 1px solid #ffd8a8;
+  font-weight: 700;
+}
+
+/* Texto en el modal que lista tallas no disponibles */
+.detail-unavailable {
+  margin: 0.6rem 0 0.6rem;
+  color: #b91c1c;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Pills para tallas en la tarjeta */
+.size-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px; /* 5px inside border */
+  margin: 5px 5px; /* 5px between boxes */
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.2px;
+  min-width: 36px;
+  text-align: center;
+  border: 1px solid #dbeafe;
+}
+.size-pill.unavailable {
+  background: #fff1f2;
+  color: #7f1d1d;
+  border: 1px solid #fecaca;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.03);
+}
+
+/* Estilos en el modal para la lista de tallas */
+.detail-size-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+}
+.detail-size-pill.available {
+  color: #065f46;
+}
+.detail-size-pill.unavailable {
+  color: #b91c1c;
+  background: rgba(185,28,28,0.06);
+}
+
+/* Aumentar separación general entre pilas */
+.product-card .product-card-content > div > .size-pill,
+.product-card .product-card-content > div > .size-pill + .size-pill {
+  margin-left: 6px;
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #eef2ff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #3730a3;
+}
+.meta-pill.unique {
+  background: #d8f5e9;
+  color: #1b5e20;
+}
+.card-detail-btn {
+  min-width: 110px;
+}
+.detail-modal {
+  width: min(96vw, 960px);
+  max-height: calc(100vh - 60px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 40px 90px rgba(15, 23, 42, 0.25);
+}
+.modal-card {
+  width: min(96vw, 960px);
+  max-height: calc(100vh - 60px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 40px 90px rgba(15, 23, 42, 0.25);
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 24px;
+}
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f8fafc;
+  color: #111827;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+}
+.detail-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  min-height: 100%;
+}
+.detail-image {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f3f4f6;
+  min-height: 320px;
+  max-height: calc(100vh - 180px);
+}
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+.carousel-button:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+.carousel-button.prev {
+  left: 12px;
+}
+.carousel-button.next {
+  right: 12px;
+}
+.carousel-counter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  z-index: 2;
+}
+.carousel-indicators {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+.carousel-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.carousel-indicator.active {
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+}
+.detail-image-empty {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+}
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100vh - 180px);
+}
+.detail-info h2 {
+  margin: 0.6rem 0 0.8rem;
+  font-size: 2rem;
+}
+.detail-meta {
+  margin: 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+.detail-availability {
+  margin: 1rem 0 0.8rem;
+  color: #1b5e20;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.detail-description {
+  margin: 1rem 0 1.2rem;
+  color: #334155;
+  line-height: 1.7;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.detail-price {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 1.4rem;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 840px) {
+  .modal-overlay {
+    padding: 16px;
+  }
+
+  .detail-modal {
+    width: min(96vw, 620px);
+    padding: 24px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .detail-image {
+    min-height: 260px;
+    max-height: none;
+  }
+
+  .detail-image-empty {
+    min-height: 260px;
+  }
+
+  .detail-info {
+    max-height: none;
+  }
+
+  .detail-description {
+    max-height: 240px;
+  }
+
+  .detail-info h2 {
+    font-size: 1.8rem;
+  }
+
+  .detail-price {
+    font-size: 1.8rem;
+  }
+
+  .detail-actions {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .detail-modal {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .detail-description {
+    max-height: 200px;
+  }
+
+  .detail-info h2 {
+    font-size: 1.6rem;
+  }
+
+  .detail-price {
+    font-size: 1.6rem;
+  }
+
+  .modal-close {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.category {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8f5e9;
+  color: #2d6a4f;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.details {
+  color: #6c757d;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.price {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1b4332;
+  margin-bottom: 15px;
+}
+
+/* BOTONES AGREGAR AL CARRITO CLARO */
+.product-card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #2d6a4f;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+.product-card .btn {
+  width: auto;
+}
+.product-card button:hover {
+  background: #1b4332;
+}
+
+/* ===================================================
+   MODO OSCURO COHESIVO
+   =================================================== */
+.dashboard-page.dark {
+  background: #102012;
+}
+
+/* ¡AQUÍ ESTÁ EL FIX DEL TOAST EN MODO OSCURO! */
+.dashboard-page.dark .apple-notification-toast .apple-toast-blur-bg {
+  background: rgba(22, 38, 25, 0.88) !important; /* Cristal verde/gris oscuro real */
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+.dashboard-page.dark .apple-notification-toast .apple-toast-text {
+  color: #ffffff !important; /* Forzamos letras blancas legibles */
+}
+.dashboard-page.dark .apple-notification-toast .apple-toast-app-name {
+  color: #8dbfa1 !important;
+}
+.dashboard-page.dark .apple-notification-toast .apple-toast-icon-wrapper {
+  background: #2d8a43 !important;
+}
+
+/* Resto de componentes en modo oscuro */
+.dashboard-page.dark .greeting-title {
+  color: white;
+}
+.dashboard-page.dark .section-header p,
+.dashboard-page.dark .details {
+  color: #c7d6c9;
+}
+.dashboard-page.dark .product-card {
+  background: #1b2b1d;
+  border-color: #355339;
+}
+.dashboard-page.dark .product-card h3 {
+  color: white;
+}
+.dashboard-page.dark .category {
+  background: #243626;
+  color: #66d17d;
+}
+.dashboard-page.dark .price {
+  color: white;
+}
+.dashboard-page.dark .product-card button {
+  background: #2d8a43;
+}
+.dashboard-page.dark .product-card button:hover {
+  background: #39a553;
+}
+
+/* ESTILOS DEL MODAL EN MODO OSCURO */
+.dashboard-page.dark .detail-modal,
+.dashboard-page.dark .modal-card {
+  background: #1f3225;
+  color: #e5f7e0;
+}
+.dashboard-page.dark .detail-modal h2,
+.dashboard-page.dark .modal-card h2 {
+  color: #b8f3c4;
+}
+.dashboard-page.dark .detail-meta {
+  color: #9ccba8;
+}
+.dashboard-page.dark .detail-info h3,
+.dashboard-page.dark .detail-info h4 {
+  color: #e5f7e0;
+}
+.dashboard-page.dark .detail-info p {
+  color: #b8d9c1;
+}
+.dashboard-page.dark .detail-description {
+  color: #b8d9c1;
+}
+.dashboard-page.dark .detail-price {
+  color: #7ddb8e;
+}
+.dashboard-page.dark .detail-availability {
+  color: #9ccba8;
+}
+.dashboard-page.dark .meta-pill {
+  background: rgba(61, 153, 89, 0.18);
+  color: #7ddb8e;
+  border: 1px solid rgba(125, 219, 142, 0.4);
+}
+.dashboard-page.dark .meta-pill.unique {
+  background: rgba(61, 153, 89, 0.25);
+  color: #9ccba8;
+}
+.dashboard-page.dark .modal-close {
+  background: #2a3f31;
+  color: #e5f7e0;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.dashboard-page.dark .modal-close:hover {
+  background: #34513c;
+}
+.dashboard-page.dark .detail-image {
+  background: #2a3f31;
+}
+.dashboard-page.dark .modal-overlay {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px);
+}
+.dashboard-page.dark .status-badge {
+  background: rgba(61, 153, 89, 0.25);
+  color: #7ddb8e;
+  border-color: #3d9959;
+}
+.dashboard-page.dark .detail-actions button {
+  background: #3d9959;
+  color: white;
+  border-color: #3d9959;
+}
+.dashboard-page.dark .detail-actions button:hover {
+  background: #4aab67;
+  border-color: #4aab67;
+}
+
+/* ===================================================
+   ANIMACIONES GENERALES Y RESPONSIVE
+   =================================================== */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.greeting-wrapper {
+  max-height: 200px;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+}
+.greeting-wrapper.hidden {
+  max-height: 0;
+  opacity: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.animated-header {
+  animation: fadeInDown 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.animated-card {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (max-width: 900px) {
+  .login-nav-inner {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .products-section {
+    padding: 30px 15px;
+  }
+}
+/* ===================================================
+   BARRA DE BÚSQUEDA Y FILTROS (NUEVO)
+   Antes no existía nada de esto en el CSS porque el
+   JSX no renderizaba la barra de filtros. Usa la misma
+   paleta que el resto del dashboard (nav claro = #f5faf4
+   / #2d6a4f, tarjetas oscuras = #1b2b1d / #355339 / #2d8a43).
+   =================================================== */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .04);
+}
+
+.filter-search {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+.filter-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #6c757d;
+  pointer-events: none;
+}
+
+.filter-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px 10px 38px;
+  border-radius: 999px;
+  border: 1px solid #e9ecef;
+  background: #f5faf4;
+  color: #212529;
+  font-size: 14px;
+  outline: none;
+  transition: .3s;
+}
+.filter-search input::placeholder {
+  color: #6c757d;
+}
+.filter-search input:focus {
+  border-color: #2d6a4f;
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+.filter-select,
+.filter-number {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #e9ecef;
+  background: #f5faf4;
+  color: #212529;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: .3s;
+}
+.filter-number {
+  width: 130px;
+  cursor: text;
+}
+.filter-select:focus,
+.filter-number:focus {
+  border-color: #2d6a4f;
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+.filter-clear-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #2d6a4f;
+  background: transparent;
+  color: #2d6a4f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .3s;
+}
+.filter-clear-btn:hover {
+  background: #2d6a4f;
+  color: #ffffff;
+}
+
+.filter-clear-btn:focus-visible,
+.filter-search input:focus-visible,
+.filter-select:focus-visible,
+.filter-number:focus-visible {
+  outline: 2px solid #2d6a4f;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-number {
+    width: 100%;
+  }
+}
+
+/* --- Modo oscuro: mismos tonos que .product-card --- */
+.dashboard-page.dark .filters-bar {
+  background: #1b2b1d;
+  border-color: #355339;
+}
+.dashboard-page.dark .filter-search svg {
+  color: #9ccba8;
+}
+.dashboard-page.dark .filter-search input,
+.dashboard-page.dark .filter-select,
+.dashboard-page.dark .filter-number {
+  background: #14231a;
+  border-color: #355339;
+  color: #e5f7e0;
+}
+.dashboard-page.dark .filter-search input::placeholder {
+  color: #7d9483;
+}
+.dashboard-page.dark .filter-select option {
+  background: #1b2b1d;
+  color: #e5f7e0;
+}
+.dashboard-page.dark .filter-search input:focus,
+.dashboard-page.dark .filter-select:focus,
+.dashboard-page.dark .filter-number:focus {
+  border-color: #2d8a43;
+  box-shadow: 0 0 0 3px rgba(45, 138, 67, 0.25);
+}
+.dashboard-page.dark .filter-clear-btn {
+  border-color: #2d8a43;
+  color: #7ddb8e;
+}
+.dashboard-page.dark .filter-clear-btn:hover {
+  background: #2d8a43;
+  color: #ffffff;
+}
+
+/* ===================================================
+   ESTADO DE ERROR PARA LA NOTIFICACIÓN ESTILO APPLE
+   La notificación ya existía y ya tenía su fix de modo
+   oscuro (arriba). Solo le faltaba una variante para
+   errores, ya que antes esos casos usaban alert() nativo
+   en vez de esta notificación.
+   =================================================== */
+.apple-notification-toast.toast-error .apple-toast-icon-wrapper {
+  background: #dc2626 !important;
+}
+.dashboard-page.dark .apple-notification-toast.toast-error .apple-toast-icon-wrapper {
+  background: #dc2626 !important;
+}
