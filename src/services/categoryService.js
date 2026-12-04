@@ -1,3 +1,3 @@
 import { api } from "./api";
 
-export const getCategories = () => api.get("/api/categorias");
+export const getCategories = () => api.get("/categorias");

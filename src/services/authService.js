@@ -1,6 +1,6 @@
 import { api } from "./api";
 
-export const login = (payload) => api.post("/api/auth/login", payload);
+export const login = (payload) => api.post("/auth/login", payload);
 export const getCurrentUser = () => {
   const user = localStorage.getItem("currentUser");
   return user ? JSON.parse(user) : null;
